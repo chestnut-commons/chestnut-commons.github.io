@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Farm's Own Tools · Chestnut Commons</title>
+<meta name="description" content="How Chestnut Commons would keep its records, observations and an AI assistant on its own solar-powered computers, plus a workshop for repair, making and small businesses.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chestnut Commons">
+<meta property="og:title" content="The Farm's Own Tools · Chestnut Commons">
+<meta property="og:description" content="How Chestnut Commons would keep its records, observations and an AI assistant on its own solar-powered computers, plus a workshop for repair, making and small businesses.">
+<meta property="og:url" content="https://chestnut-commons.github.io/local-ai.html">
+<meta property="og:image" content="https://chestnut-commons.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chestnut Commons, a proposed chestnut farm and grazing business">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Farm's Own Tools · Chestnut Commons">
+<meta name="twitter:description" content="How Chestnut Commons would keep its records, observations and an AI assistant on its own solar-powered computers, plus a workshop for repair, making and small businesses.">
+<meta name="twitter:image" content="https://chestnut-commons.github.io/preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #F2F3EE; --surface: #FAFBF7; --ink: #1B2620; --muted: #4F5C54; --line: #D3D9CD;
+  --burr: #6E8A1F; --burr-ink: #4C6312; --deep-bg: #1E3326; --deep-ink: #E9EEE4; --deep-muted: #B9C6B6;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121915; --surface: #19221C; --ink: #E5EAE1; --muted: #A3AFA6; --line: #2D3931;
+    --burr: #A9C24E; --burr-ink: #B9D160; --deep-bg: #0C150F; --deep-ink: #E5EAE1; --deep-muted: #A9B8A8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121915; --surface: #19221C; --ink: #E5EAE1; --muted: #A3AFA6; --line: #2D3931;
+  --burr: #A9C24E; --burr-ink: #B9D160; --deep-bg: #0C150F; --deep-ink: #E5EAE1; --deep-muted: #A9B8A8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.08rem; line-height: 1.65; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--burr); outline-offset: 3px; }
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+.bar-in { max-width: 760px; margin: 0 auto; padding-block: 10px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.wordmark { font-family: var(--font-display); font-weight: 700; text-decoration: none; }
+.back { font-size: 0.92rem; color: var(--muted); }
+header.hero { background: var(--deep-bg); color: var(--deep-ink); padding: clamp(48px, 9vw, 96px) max(16px, env(safe-area-inset-left, 0px)); }
+.hero-in, main { max-width: 760px; margin: 0 auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--burr); }
+h1 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; margin: 12px 0 16px; }
+.hero p { color: var(--deep-muted); max-width: 60ch; margin: 0; }
+.toc { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.toc a { border: 1.5px solid currentColor; border-radius: 999px; padding: 6px 14px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+main { padding: 8px max(16px, env(safe-area-inset-left, 0px)) 64px; }
+main h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.015em; margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+main h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 32px 0 8px; }
+main p { margin: 0 0 14px; max-width: 66ch; }
+.ticks { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; max-width: 70ch; }
+.ticks li { padding-left: 26px; position: relative; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 14px; height: 2px; background: var(--burr); }
+.fine { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <a class="wordmark" href="https://chestnut-commons.github.io/">Chestnut Commons</a>
+  <a class="back" href="https://chestnut-commons.github.io/">Back to the overview</a>
+</div></div>
+<header class="hero"><div class="hero-in">
+  <div class="eyebrow">A closer look · 12/10/2026</div>
+  <h1>The farm's own tools</h1>
+  <p>Two supporting pieces of Chestnut Commons: a computer that keeps the farm's records and an AI assistant on site, and a workshop for repair, making and small businesses. Both are possibilities, not commitments.</p>
+  <div class="toc"><a href="#computer">The farm's own computer</a><a href="#workshop">The workshop</a></div>
+</div></header>
+<main>
+<h2 id="computer">The farm's own computer: records, observations and AI that stay on the land</h2>
+<p>Chestnut Commons would keep its records, its observations and an AI assistant on its own computers, on site and powered by the farm's own solar. It would work with or without an internet connection. The farm's records would stay on its own machines by default, and the farm would not depend on any outside service to keep it running.</p>
+<h3>What it would help with</h3>
+<p>Most of what a farm learns is lost when the person who noticed it moves on. This system would keep that knowledge in one place and make it easy to find.</p>
+<ul class="ticks"><li><strong>Daily records.</strong> Grazing moves, animal health, plantings, tree tags, harvests, compost batches and equipment care, entered by typing or speaking a short note in the field.</li><li><strong>The life of each tree.</strong> First leaf, first catkins, first bloom, nut drop and leaf fall, recorded tree by tree and year by year using standard methods. Over time this shows which trees and varieties suit this ground, and how the timing shifts with the seasons.</li><li><strong>Weather.</strong> An on-site weather station recording rain, temperature, frost and wind, with alerts for late frosts during bloom.</li><li><strong>Soil.</strong> Every round of soil tests kept with its exact location and depth, plus soil moisture and temperature from sensors in the field.</li><li><strong>Birds and insects.</strong> Sound recorders that identify birds by song without an internet connection, together with the insect and bird surveys planned at the start and at years 5, 10 and 20.</li><li><strong>Plant growth.</strong> Tree height and trunk size, pasture cover and regrowth after grazing.</li><li><strong>Drone flights.</strong> Aerial photos stitched into maps on the farm's own computer, used to count trees, see bloom spread across the orchard and spot trees that look stressed, so someone can walk out and check.</li><li><strong>Administration.</strong> Plans, schedules, deadlines, program paperwork, agreements and meeting notes, kept findable.</li></ul>
+<p>People on the farm could then ask questions in plain language, such as "Which trees bloomed late two years in a row?", "When was this paddock last grazed, and how fast did it grow back?" or "What did we try the last time voles hit the young trees?", and get an answer that points back to the original record.</p>
+<h3>How it would work</h3>
+<ul class="ticks"><li><strong>Hardware.</strong> One or two computers in the shared office, on the farm's solar with battery backup, sized for the farm's needs rather than for maximum power. A farm network reaches the buildings, and low-power radio carries readings from sensors in the fields.</li><li><strong>Software.</strong> Open-source tools wherever possible: an open farm records system, weather station software, offline bird-song identification and open drone mapping. The AI would use open-weight language models. These are models whose files anyone can download and run on their own computer, and they keep working with no account and no connection.</li><li><strong>An offline library.</strong> Reference material kept on site: an offline encyclopedia, field guides, extension and research publications, equipment manuals, and the farm's own records and history.</li><li><strong>Data stays here.</strong> The farm's records live on its own machines, with backups on site and a copy kept off site. What gets shared, and with whom, is the community's decision. Research partners could receive the monitoring data in open formats.</li><li><strong>Online when wanted.</strong> When the internet is available, anyone can still use any online AI service they choose for their own work. The local system stays available alongside whatever else people use. People decide which tool fits the task.</li><li><strong>People stay in charge.</strong> People write the records. The AI helps find, summarize and draft. It can be wrong, so its answers link back to the source, and decisions stay with the people doing the work.</li></ul>
+<h3>For readers wary of AI</h3>
+<p>Many people who care about land and community are uneasy about AI, often for good reasons. This design is meant to answer as many of those reasons as it honestly can, and to be plain about the ones it does not.</p>
+<ul class="ticks"><li><strong>"It sends everything to a big company."</strong> Here, the farm's records stay on its own machines, with a backup copy held somewhere the community chooses. If someone takes farm material to an online service, that is a choice made in the open, not the default.</li><li><strong>"It uses enormous amounts of energy and water."</strong> Most of that comes from huge data centers training models and answering millions of requests. One farm's computer draws a few hundred watts at most, and far less at rest, from its own solar. The models were still trained elsewhere, and that energy was real.</li><li><strong>"Microphones and cameras."</strong> Sound recorders sit in the fields, away from homes, and keep bird detections, not conversations. Drones fly over the farm only, and the images are used for the trees and pasture.</li><li><strong>"It makes things up."</strong> It can. That is why the records are written by people, the AI's answers point back to them, and no decision rests on its word alone.</li><li><strong>"We'd be dependent on tech companies."</strong> A model file stored on the farm's computer keeps working with no account or connection, and no company can update or delete it there. Each model has its own license, and some restrict certain uses, so the farm would choose models whose terms fit. Improvements come from the companies and the open community that release new models, and the farm can take them or not.</li><li><strong>"It will replace people."</strong> The aim is the reverse: less time on screens and paperwork, more time outside. One of the hopes behind Chestnut Commons is a day spent about 80% outdoors and 20% indoors.</li><li><strong>What it does not answer.</strong> Models small enough to run here are less capable than the largest online ones. The hardware has its own manufacturing footprint, and someone has to maintain it. It does not settle questions about art, about the future of work, or about how fast AI is changing the world. No one would be required to use it, and the people living and working on the farm decide how it is introduced and how far it goes.</li></ul>
+<h3>Other benefits</h3>
+<ul class="ticks"><li><strong>Keeps working when other things fail.</strong> Storms, outages or a lost connection are much less likely to take down the farm's records or its tools.</li><li><strong>Memory across generations.</strong> What one generation learns about this ground stays available to the next, which matters for trees that bear for a century.</li><li><strong>Learning and mentoring.</strong> Newcomers and trainees can ask about the farm's history and practices at any hour, and learn the tools hands-on.</li><li><strong>Credible long-term records.</strong> Consistent records over 20 years support the independent soil, bird and insect monitoring planned for the farm.</li><li><strong>Privacy.</strong> Residents and the businesses in the shared office can do private work on computers they trust.</li><li><strong>A draw for the shared office.</strong> People who build tools for farms, land and small communities could work next to a working example, using shared local computing for their own projects.</li><li><strong>Neighbors and other farms.</strong> Neighboring farms could use the weather records and the library. Other farms could copy the whole setup.</li></ul>
+<h3>What it is not</h3>
+<p>It is not a plan to automate the farm, it is not a data business, and it is not required. It is a set of tools the farm owns, in service of the people and the land.</p>
+<h2 id="workshop">The workshop: making and repairing on site</h2>
+<p>Next to the shared office, a workshop where the farm and its neighbors can repair what breaks, make parts and tools when they are needed, and start small businesses. Paired with the farm's own computer, it can hold a library of designs, manuals and repair guides that works without internet, and people can get help drawing a part before they make it. Everyone is trained and signed off on each machine before using it alone.</p>
+<h3>First: keep the farm running</h3>
+<p>What a working farm needs close at hand so a broken part does not stop the work for a week.</p>
+<ul class="ticks"><li><strong>Welding and metal cutting.</strong> A wire-feed welder, a plasma cutter, an angle grinder and a metal bandsaw for gates, trailers, implements, brackets and fence repairs.</li><li><strong>Drill press, bench grinder, vise and anvil.</strong> The basic metal bench.</li><li><strong>Hydraulic hose crimper and fittings.</strong> Hoses wear and burst, and making a new one on site gets a machine back to work the same day.</li><li><strong>Small-engine and chainsaw bench.</strong> Mowers, saws, pumps and generators, with chain sharpening.</li><li><strong>Air compressor, tire tools and a parts washer.</strong></li><li><strong>Electrical and electronics bench.</strong> Soldering, meters and spare parts for fence energizers, pumps, sensors, solar controllers and batteries.</li><li><strong>Fencing and water tools.</strong> Post driver, wire tools, pipe threading and fittings, and a stock of the parts that fail most often.</li><li><strong>3D printers.</strong> Replacement knobs, clips, guards, brackets, irrigation fittings, tree tags and jigs, printed when needed instead of ordered and waited for. Tougher materials can make working parts; for parts under heavy load, the printed piece can serve as the pattern or the stopgap.</li></ul>
+<h3>Next: make from designs</h3>
+<ul class="ticks"><li><strong>CNC router.</strong> Cuts wood and plywood from a drawing: furniture, cabinets, signs, nest boxes, bee boxes, tree guards, gates, shelving for the shared buildings and the homes.</li><li><strong>Laser cutter and engraver.</strong> Labels, signs, tree and plant tags, packaging and gifts made from the farm's own wood.</li><li><strong>Small metal lathe and mill.</strong> Bushings, shafts, spacers and custom fittings that cannot be printed.</li><li><strong>Woodworking shop.</strong> Table saw, planer, jointer, bandsaw and hand tools.</li><li><strong>Portable sawmill and drying space.</strong> Turns trees from thinning, storms and land clearing into lumber for the farm's own buildings, fences and furniture. Chinese and hybrid chestnut wood is lighter and less durable than the old American chestnut, so prunings and old orchard trees would go where that suits them, such as furniture, bowls and kindling.</li><li><strong>Sewing and canvas machine.</strong> Tarps, shade cloth, covers, bags and repairs.</li></ul>
+<h3>Small businesses the shop could support</h3>
+<p>Each would be its own business, run by the person who leads it, and none is a commitment.</p>
+<ul class="ticks"><li><strong>Tree nursery.</strong> Grafted chestnut trees and other tree crops grown from the farm's own best trees, for other farms and homes. A propagation greenhouse would sit near the workshop.</li><li><strong>Wool and sheepskin.</strong> Fleece from the flock for felting, spinning, weaving and rugs, and sheepskins.</li><li><strong>Wood goods.</strong> Furniture, cutting boards, bowls and signs from the farm's own timber.</li><li><strong>Mushrooms.</strong> Shiitake and other mushrooms grown on logs from thinning.</li><li><strong>Beeswax and honey.</strong> Hives that also pollinate the orchard and the flowering cover.</li><li><strong>Farm and home foods.</strong> Chestnut products, preserves and baked goods, each made in a home kitchen or a licensed kitchen as Maryland's food rules require for that product.</li><li><strong>Repair and fabrication for neighbors.</strong> Welding, small-engine repair, sharpening and custom parts.</li><li><strong>Open designs for small farms.</strong> Tools, jigs and equipment designed and tested here, with the designs shared for others to build.</li><li><strong>Classes.</strong> Welding, woodworking, grafting, 3D design and repair, for residents, neighbors and trainees.</li></ul>
+<h3>On the premises for resilience</h3>
+<p>What helps the farm and its households ride out an outage, a storm or a broken supply chain.</p>
+<ul class="ticks"><li><strong>Solar with battery storage,</strong> and a backup generator for the cold storage, well pumps and the shared buildings.</li><li><strong>Water:</strong> wells with a backup way to pump, rain catchment and stored water for animals.</li><li><strong>Cold storage, a root cellar and the farm kitchen,</strong> so food from the farm can be kept and preserved on site.</li><li><strong>A tool library,</strong> so every household does not need to own every tool.</li><li><strong>A parts and materials store:</strong> common bolts, bearings, belts, hoses, filters, fencing and lumber.</li><li><strong>The offline library:</strong> manuals for every machine, repair guides, design files and the farm's records, on the farm's own computer.</li><li><strong>Fuel and seed stores,</strong> and a seed library of the varieties that do well here.</li><li><strong>First aid and fire equipment,</strong> and people trained to use them.</li><li><strong>A repair night</strong> where neighbors bring broken things and learn to fix them, which spreads the skills as well as the tools.</li></ul>
+<p class="fine">This is still on paper. No land is chosen, and nothing here is an offer of any kind. Reactions are welcome, including disagreement: <a href="https://chestnut-commons.github.io/">share them from the overview</a>.</p>
+</main>
+</body>
+</html>
